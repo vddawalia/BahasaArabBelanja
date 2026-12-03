@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>السُّوقُ وَالتَّسَوُّقُ - Belajar Belanja di Pasar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar" style="display:none;">
+    <div class="nav-brand">
+      <span class="arabic-sm">السُّوقُ وَالتَّسَوُّقُ</span>
+      <small>Bahasa Arab Kelas X</small>
+    </div>
+    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Menu">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <button onclick="showSection('tujuan')" data-tab="tujuan" class="active">🎯 Tujuan</button>
+      <button onclick="showSection('kosakata')" data-tab="kosakata">📚 Kosakata</button>
+      <button onclick="showSection('ungkapan')" data-tab="ungkapan">💬 Ungkapan</button>
+      <button onclick="showSection('game')" data-tab="game">🎮 Game</button>
+      <button onclick="showSection('simulasi')" data-tab="simulasi">🏪 Simulasi Pasar</button>
+      <button onclick="showSection('kuis')" data-tab="kuis">📝 Kuis</button>
+      <button onclick="showSection('refleksi')" data-tab="refleksi">🌟 Refleksi & Kirim</button>
+      <button onclick="openGuide()" class="btn-help">❓ Panduan</button>
+    </nav>
+  </header>
+
+  <!-- 1. HALAMAN PEMBUKA -->
+  <section id="heroSection" class="hero-screen">
+    <div class="hero-card">
+      <div class="badge-info">Mata Pelajaran: Bahasa Arab • Kelas X SMA/MA • Materi: التَّسَوُّقُ</div>
+      <h1 class="arabic-hero" dir="rtl" lang="ar">السُّوقُ وَالتَّسَوُّقُ</h1>
+      <h2 class="hero-subtitle">BELAJAR BELANJA DI PASAR</h2>
+
+      <!-- Ilustrasi Pasar Tradisional SVG -->
+      <div class="market-illustration" aria-hidden="true">
+        <svg viewBox="0 0 600 210" xmlns="http://www.w3.org/2000/svg">
+          <rect width="600" height="210" rx="18" fill="#FFF3D6"/>
+          <circle cx="520" cy="45" r="24" fill="#FDB813"/>
+          <!-- Tenda Pasar -->
+          <rect x="65" y="75" width="210" height="105" rx="8" fill="#FFE0B2" stroke="#E65100" stroke-width="3"/>
+          <path d="M55 75 L100 35 L240 35 L285 75 Z" fill="#E65100"/>
+          <path d="M55 75 Q75 95 95 75 Q115 95 135 75 Q155 95 175 75 Q195 95 215 75 Q235 95 255 75 Q270 95 285 75" fill="#FF9800"/>
+          <!-- Lapak Buah -->
+          <rect x="75" y="135" width="190" height="45" rx="6" fill="#8D6E63"/>
+          <circle cx="105" cy="128" r="10" fill="#E53935"/><circle cx="122" cy="128" r="10" fill="#E53935"/>
+          <ellipse cx="165" cy="128" rx="14" ry="8" fill="#FDD835"/><ellipse cx="185" cy="128" rx="14" ry="8" fill="#FDD835"/>
+          <circle cx="225" cy="128" r="11" fill="#43A047"/><circle cx="242" cy="128" r="11" fill="#43A047"/>
+          <!-- Penjual -->
+          <circle cx="170" cy="96" r="15" fill="#FFCC80"/>
+          <path d="M155 90 Q170 76 185 90" fill="#FFFFFF"/>
+          <rect x="152" y="112" width="36" height="23" rx="6" fill="#00897B"/>
+          <!-- Pembeli -->
+          <circle cx="385" cy="105" r="17" fill="#FFCC80"/>
+          <path d="M368 105 Q385 82 402 105 L406 145 L364 145 Z" fill="#3949AB"/>
+          <rect x="366" y="135" width="38" height="45" rx="8" fill="#5C6BC0"/>
+          <!-- Keranjang Belanja -->
+          <rect x="330" y="142" width="32" height="26" rx="4" fill="#D84315"/>
+          <path d="M334 142 Q346 125 358 142" fill="none" stroke="#5D4037" stroke-width="3"/>
+          <!-- Papan Arab -->
+          <rect x="435" y="85" width="120" height="50" rx="10" fill="#2E7D32"/>
+          <text x="495" y="117" text-anchor="middle" fill="#FFFFFF" font-family="Amiri, serif" font-size="24" font-weight="bold">أَهْلًا بِكُمْ</text>
+          <rect x="0" y="180" width="600" height="30" fill="#81C784"/>
+        </svg>
+      </div>
+
+      <!-- Form Identitas Peserta Didik -->
+      <div class="identity-box">
+        <h3>🪪 Identitas Peserta Didik</h3>
+        <div class="identity-grid">
+          <input type="text" id="studentName" placeholder="Nama Lengkap Siswa" required />
+          <input type="text" id="studentClass" placeholder="Kelas (Contoh: X IPA 1)" required />
+          <input type="number" id="studentNumber" placeholder="Nomor Absen" min="1" max="60" required />
+        </div>
+        <p class="hint-text">Isi identitas terlebih dahulu agar progres dan nilai otomatis terekam.</p>
+      </div>
+
+      <button class="btn-primary btn-lg" onclick="startLearning()">🚀 Mulai Belajar Sekarang</button>
+    </div>
+  </section>
+
+  <!-- KONTEN UTAMA APLIKASI -->
+  <main class="container" id="mainApp" style="display:none;">
+    <div class="student-banner">
+      <span>👤 <strong id="displayStudentInfo">-</strong></span>
+      <span class="score-pill">⭐ Poin Game: <strong id="totalGamePoints">0</strong></span>
+    </div>
+
+    <!-- 2. MENU TUJUAN PEMBELAJARAN -->
+    <section id="sec-tujuan" class="app-section active">
+      <div class="card">
+        <h2>🎯 Capaian & Tujuan Pembelajaran</h2>
+        <div class="highlight-box">
+          <h4>Capaian Pembelajaran (CP):</h4>
+          <p>"Peserta didik dapat berkomunikasi melalui tanya jawab sederhana antara penjual dan pembeli di pasar menggunakan ungkapan Bahasa Arab yang tepat."</p>
+        </div>
+        <div class="grid-2">
+          <div class="sub-card">
+            <h4>📌 Tujuan Pembelajaran</h4>
+            <ul>
+              <li>Mengidentifikasi dan melafalkan 10+ kosakata Bahasa Arab terkait aktivitas jual beli di pasar.</li>
+              <li>Memahami struktur dialog sederhana antara penjual (الْبَائِعُ) dan pembeli (الْمُشْتَرِي).</li>
+              <li>Mempraktikkan percakapan tawar-menawar dan menanyakan harga secara mandiri.</li>
+            </ul>
+          </div>
+          <div class="sub-card">
+            <h4>🗺️ Aktivitas Siswa</h4>
+            <ol>
+              <li><strong>Eksplorasi Kosakata:</strong> Menyimak audio pelafalan dan ilustrasi benda di pasar.</li>
+              <li><strong>Belajar Ungkapan:</strong> Membaca & mendengarkan contoh dialog penjual-pembeli.</li>
+              <li><strong>Game Edukatif:</strong> Bermain 4 tantangan interaktif berhadiah skor.</li>
+              <li><strong>Simulasi Pasar Virtual:</strong> Bermain peran langsung sebagai penjual atau pembeli.</li>
+              <li><strong>Kuis & Refleksi:</strong> Mengerjakan 10 soal evaluasi dan mengirim hasil ke guru.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="nav-footer">
+          <button class="btn-primary" onclick="showSection('kosakata')">Lanjut ke Kosakata ➡️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MATERI KOSAKATA (المفردات) -->
+    <section id="sec-kosakata" class="app-section">
+      <div class="card">
+        <div class="section-header">
+          <div>
+            <h2>📚 Materi Kosakata (<span class="arabic-inline" dir="rtl" lang="ar">الْمُفْرَدَاتُ</span>)</h2>
+            <p>Klik tombol speaker 🔊 untuk mendengarkan pelafalan Bahasa Arab yang tepat.</p>
+          </div>
+        </div>
+        <div class="vocab-grid" id="vocabContainer"></div>
+        <div class="nav-footer">
+          <button class="btn-secondary" onclick="showSection('tujuan')">⬅️ Sebelumnya</button>
+          <button class="btn-primary" onclick="showSection('ungkapan')">Lanjut ke Ungkapan ➡️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MATERI UNGKAPAN (التعبيرات) -->
+    <section id="sec-ungkapan" class="app-section">
+      <div class="card">
+        <h2>💬 Materi Ungkapan & Percakapan (<span class="arabic-inline" dir="rtl" lang="ar">التَّعْبِيرَاتُ</span>)</h2>
+        <p>Simak percakapan antara penjual dan pembeli berikut. Klik tombol audio pada tiap baris atau putar seluruh percakapan.</p>
+
+        <div class="dialog-controls">
+          <button class="btn-accent" onclick="playAllDialog()">▶️ Putar Seluruh Percakapan</button>
+          <button class="btn-secondary" onclick="stopSpeech()">⏹️ Hentikan Audio</button>
+        </div>
+
+        <div class="dialog-box" id="dialogContainer"></div>
+
+        <div class="tip-box">
+          <strong>💡 Catatan Tata Bahasa Singkat:</strong>
+          <ul>
+            <li>Gunakan <span class="arabic-inline" dir="rtl" lang="ar">بِكَمْ هَذَا...؟</span> untuk menanyakan harga benda mudzakkar (seperti <span class="arabic-inline" dir="rtl" lang="ar">تُفَّاحٌ</span> / <span class="arabic-inline" dir="rtl" lang="ar">مَوْزٌ</span>).</li>
+            <li>Gunakan <span class="arabic-inline" dir="rtl" lang="ar">أُرِيدُ...</span> (Saya ingin...) untuk menyatakan barang yang hendak dibeli.</li>
+          </ul>
+        </div>
+
+        <div class="nav-footer">
+          <button class="btn-secondary" onclick="showSection('kosakata')">⬅️ Sebelumnya</button>
+          <button class="btn-primary" onclick="showSection('game')">Lanjut ke Game Interaktif ➡️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. GAME INTERAKTIF -->
+    <section id="sec-game" class="app-section">
+      <div class="card">
+        <h2>🎮 Arena Game Interaktif (<span class="arabic-inline" dir="rtl" lang="ar">الْأَلْعَابُ التَّعْلِيمِيَّةُ</span>)</h2>
+        <p>Selesaikan keempat permainan berikut untuk mengumpulkan skor maksimal (100 poin)!</p>
+
+        <div class="game-tabs">
+          <button class="game-tab active" onclick="switchGame(1)">1️⃣ Cocokkan Kata</button>
+          <button class="game-tab" onclick="switchGame(2)">2️⃣ Tebak Gambar</button>
+          <button class="game-tab" onclick="switchGame(3)">3️⃣ Susun Kalimat</button>
+          <button class="game-tab" onclick="switchGame(4)">4️⃣ Pilih Ungkapan</button>
+        </div>
+
+        <div id="gameBoard" class="game-board"></div>
+
+        <div class="nav-footer">
+          <button class="btn-secondary" onclick="showSection('ungkapan')">⬅️ Sebelumnya</button>
+          <button class="btn-primary" onclick="showSection('simulasi')">Lanjut ke Simulasi Pasar ➡️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SIMULASI PASAR VIRTUAL (محاكاة السوق) -->
+    <section id="sec-simulasi" class="app-section">
+      <div class="card">
+        <h2>🏪 Simulasi Pasar Virtual (<span class="arabic-inline" dir="rtl" lang="ar">مُحَاكَاةُ السُّوقِ</span>)</h2>
+        <p>Latih keterampilan berbicara (<span class="arabic-inline" dir="rtl" lang="ar">مَهَارَةُ الْكَلَامِ</span>) dengan memilih peran, memilih barang dagangan, dan merespons dialog secara interaktif.</p>
+
+        <!-- Pilihan Peran -->
+        <div class="role-selector">
+          <span>Pilih Peranmu:</span>
+          <button id="roleBuyerBtn" class="role-btn active" onclick="setSimRole('buyer')">🛍️ Sebagai Pembeli (الْمُشْتَرِي)</button>
+          <button id="roleSellerBtn" class="role-btn" onclick="setSimRole('seller')">🧑‍🌾 Sebagai Penjual (الْبَائِعُ)</button>
+        </div>
+
+        <!-- Etalase Produk -->
+        <h3>🛒 Pilih Produk di Lapak Pasar:</h3>
+        <div class="market-stall" id="marketProducts"></div>
+
+        <!-- Ruang Chat Simulasi -->
+        <div class="sim-chat-wrapper">
+          <div class="sim-header">
+            <span id="simStatusTitle">Percakapan Jual Beli Aktif</span>
+            <button class="btn-sm" onclick="resetSimulation()">🔄 Ulangi Simulasi</button>
+          </div>
+          <div class="sim-messages" id="simMessages"></div>
+
+          <!-- Area Jawaban Cepat & Ketik Mandiri -->
+          <div class="sim-input-area">
+            <div class="quick-replies-label">Pilihan Respons Cepat (Klik untuk mengirim & mendengar audio):</div>
+            <div class="quick-replies" id="simQuickReplies"></div>
+
+            <div class="custom-arabic-input">
+              <input type="text" id="simTextInput" dir="rtl" lang="ar" placeholder="اُكْتُبْ إِجَابَتَكَ هُنَا... (Ketik jawaban Arab di sini)" />
+              <button class="btn-primary" onclick="sendCustomSimReply()">Kirim 📨</button>
+            </div>
+            <div class="arabic-keyboard-helper" id="arabicHelperKeys"></div>
+          </div>
+        </div>
+
+        <div class="nav-footer">
+          <button class="btn-secondary" onclick="showSection('game')">⬅️ Sebelumnya</button>
+          <button class="btn-primary" onclick="showSection('kuis')">Lanjut ke Kuis Evaluasi ➡️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. KUIS EVALUASI -->
+    <section id="sec-kuis" class="app-section">
+      <div class="card">
+        <h2>📝 Kuis Evaluasi Akhir (10 Soal)</h2>
+        <p>Kerjakan seluruh soal berikut. Setelah selesai, klik <strong>Periksa & Lihat Pembahasan</strong> untuk mendapatkan nilai skala 0–100.</p>
+
+        <div id="quizContainer"></div>
+
+        <div class="quiz-actions">
+          <button class="btn-primary btn-lg" id="submitQuizBtn" onclick="gradeQuiz()">✅ Periksa Jawaban & Hitung Nilai</button>
+        </div>
+
+        <div id="quizResultBox" class="quiz-result-box" style="display:none;"></div>
+
+        <div class="nav-footer">
+          <button class="btn-secondary" onclick="showSection('simulasi')">⬅️ Sebelumnya</button>
+          <button class="btn-primary" onclick="showSection('refleksi')">Lanjut ke Refleksi & Kirim Hasil ➡️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. REFLEKSI & REKAPITULASI HASIL BELAJAR -->
+    <section id="sec-refleksi" class="app-section">
+      <div class="card">
+        <h2>🌟 Refleksi & Rekapitulasi Hasil Belajar</h2>
+
+        <div class="reflection-form">
+          <label for="refVocab">1. Kosakata Bahasa Arab apa saja yang sudah kamu kuasai hari ini?</label>
+          <textarea id="refVocab" rows="2" placeholder="Contoh: تُفَّاحٌ (apel), مَوْزٌ (pisang), بِكَمْ (berapa harganya)..."></textarea>
+
+          <label for="refAbility">2. Apakah kamu sudah dapat melakukan percakapan jual beli sederhana dalam Bahasa Arab? Jelaskan!</label>
+          <select id="refAbility">
+            <option value="Sangat Mampu dan Percaya Diri">Sangat Mampu dan Percaya Diri</option>
+            <option value="Mampu dengan Sedikit Bantuan">Mampu dengan Sedikit Bantuan</option>
+            <option value="Masih Perlu Berlatih Lagi">Masih Perlu Berlatih Lagi</option>
+          </select>
+
+          <label for="refFavorite">3. Bagian pembelajaran mana yang paling menarik menurutmu?</label>
+          <textarea id="refFavorite" rows="2" placeholder="Contoh: Simulasi pasar virtual karena bisa berperan sebagai penjual dan pembeli..."></textarea>
+        </div>
+
+        <!-- Ringkasan Nilai Sebelum Kirim -->
+        <div class="summary-recap" id="finalSummaryBox">
+          <h3>📊 Ringkasan Capaian Siswa</h3>
+          <ul>
+            <li><strong>Nama / Kelas / Absen:</strong> <span id="recapIdentity">-</span></li>
+            <li><strong>Skor Game Interaktif:</strong> <span id="recapGame">0</span> / 100</li>
+            <li><strong>Nilai Kuis Evaluasi:</strong> <span id="recapQuiz">Belum dikerjakan</span></li>
+          </ul>
+        </div>
+
+        <div class="export-actions">
+          <button class="btn-primary btn-lg" id="sendSheetsBtn" onclick="submitToGoogleWorkspace(false)">☁️ Simpan & Kirim Hasil ke Guru (Spreadsheet)</button>
+          <button class="btn-accent btn-lg" id="exportDocsBtn" onclick="submitToGoogleWorkspace(true)">📄 Simpan & Ekspor Laporan ke Google Docs</button>
+        </div>
+
+        <div id="submissionStatus" class="status-banner" style="display:none;"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL PETUNJUK PENGGUNAAN -->
+  <div id="guideModal" class="modal" style="display:none;">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeGuide()">&times;</span>
+      <h3>📖 Petunjuk Penggunaan Media Pembelajaran</h3>
+      <ol>
+        <li><strong>Identitas:</strong> Pastikan Nama, Kelas, dan Nomor Absen sudah diisi di halaman depan.</li>
+        <li><strong>Audio Pelafalan:</strong> Klik ikon 🔊 untuk mendengar pengucapan Bahasa Arab. Pastikan volume perangkat aktif.</li>
+        <li><strong>Game & Simulasi:</strong> Kumpulkan poin di menu Game dan praktikkan tawar-menawar di Simulasi Pasar.</li>
+        <li><strong>Kuis & Pengiriman Nilai:</strong> Kerjakan 10 soal kuis hingga muncul nilai akhir, lalu isi Refleksi dan klik tombol kirim agar data otomatis masuk ke Spreadsheet guru atau menjadi dokumen laporan Google Docs.</li>
+      </ol>
+      <button class="btn-primary" onclick="closeGuide()">Saya Mengerti</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
